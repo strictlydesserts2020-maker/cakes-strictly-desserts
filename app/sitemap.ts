@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [
     { url: base, lastModified: now, changeFrequency: "daily", priority: 1.0 },
+    { url: `${base}/cakes/celebration-package`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
   ];
   try {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -38,7 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch {
     // ignore; static fallback below
   }
-  if (entries.length === 1) {
+  if (entries.length === 2) {
     // Supabase unavailable: build the sitemap from the static catalogue snapshot.
     for (const c of staticCategories()) entries.push({ url: `${base}/cakes/${c.slug}`, lastModified: now, changeFrequency: "weekly", priority: 0.9 });
     for (const p of staticProducts()) {

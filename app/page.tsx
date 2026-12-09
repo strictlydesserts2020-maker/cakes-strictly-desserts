@@ -26,5 +26,10 @@ export default async function HomePage() {
     .map((p: any) => ({ ...p, category_name: p.categories?.name ?? "" }));
   const customiseImg: string | null = (custRow as any)?.image_url ?? null;
   const flavours = (flavRows ?? []) as any[];
-  return <Storefront categories={categories} products={products} customiseImg={customiseImg} flavours={flavours} />;
+  return (
+    <>
+      <h1 className="sr-only">Strictly Desserts — Custom Birthday, Bento &amp; Celebration Cakes in Anna Nagar, Chennai</h1>
+      <Storefront categories={categories} products={products} customiseImg={customiseImg} flavours={flavours} />
+    </>
+  );
 }

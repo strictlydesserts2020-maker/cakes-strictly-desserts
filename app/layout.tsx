@@ -1,17 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./enhancements.css";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import MetaPixel from "@/components/MetaPixel";
+import { jsonLdHtml } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.strictlydesserts.in"),
   title: "Strictly Desserts — Luxury Custom Cakes in Anna Nagar, Chennai",
   description:
     "Handcrafted birthday, wedding, bento & customised cakes baked fresh in Anna Nagar, Chennai. Order online or on WhatsApp from Strictly Desserts.",
-  keywords:
-    "cakes Chennai, custom cakes Anna Nagar, birthday cake Chennai, wedding cake Chennai, bento cake, eggless cake Chennai, Strictly Desserts",
+  applicationName: "Strictly Desserts",
   authors: [{ name: "Strictly Desserts" }],
-  robots: "index, follow",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  formatDetection: { telephone: true, address: true, email: false },
   alternates: {
     canonical: "https://www.strictlydesserts.in",
   },
@@ -43,7 +45,9 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Bakery",
   name: "Strictly Desserts",
+  "@id": "https://www.strictlydesserts.in/#bakery",
   url: "https://www.strictlydesserts.in",
+  logo: "https://www.strictlydesserts.in/icon",
   telephone: "+91-90030-82979",
   image: "https://www.strictlydesserts.in/opengraph-image",
   description: "Handcrafted birthday, wedding, bento & customised cakes in Anna Nagar, Chennai.",
@@ -64,17 +68,19 @@ const jsonLd = {
     opens: "09:00",
     closes: "21:00",
   }],
+  hasMap: "https://maps.google.com/?q=D16,8th+Street,Second+Avenue,W+Ext+Rd,Annanagar+East,Chennai+600102",
+  areaServed: { "@type": "City", name: "Chennai" },
   sameAs: ["https://www.instagram.com/strictlydesserts"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       </head>
       <body>
         {children}
