@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { Category, Product } from "@/lib/types";
 import { inr, safeImg, slugify } from "@/lib/utils";
+import { jsonLdHtml, absUrl } from "@/lib/seo";
 import { staticCategoryBySlug, staticProductsInCategory, staticCategories } from "@/lib/catalog";
 
 // Cached on Vercel's CDN and refreshed every 5 minutes, so pages open instantly.
@@ -62,7 +63,7 @@ export async function generateMetadata({ params }: { params: { category: string 
       description,
       url,
       type: "website",
-      images: cat.image_url ? [{ url: safeImg(cat.image_url) }] : undefined,
+      images: cat.image_url ? [{ url: absUrl(safeImg(cat.image_url)) }] : undefined,
     },
   };
 }
@@ -94,8 +95,8 @@ export default async function CategoryPage({ params }: { params: { category: str
 
   return (
     <section className="block">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(itemList) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(crumbs) }} />
       <div className="container">
         <nav style={{ fontSize: ".82rem", color: "var(--muted)", marginBottom: "1rem" }}>
           <Link href="/" style={{ color: "inherit" }}>Home</Link>

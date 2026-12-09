@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createPublicClient } from "@/lib/supabase/public";
 import { inr, safeImg, waLink } from "@/lib/utils";
+import { jsonLdHtml, absUrl } from "@/lib/seo";
 import { staticCategoryBySlug, staticProductsInCategory } from "@/lib/catalog";
 
 // Cached on Vercel's CDN and refreshed every 5 minutes, so pages open instantly.
@@ -56,7 +57,8 @@ export async function generateMetadata({ params }: { params: { category: string;
     title,
     description,
     alternates: { canonical: `/cakes/${catSlug}/${params.product}` },
-    openGraph: { title, description, url, type: "website", images: img ? [{ url: img }] : undefined },
+    openGraph: { title, description, url, type: "website", images: img ? [{ url: absUrl(img) }] : undefined },
+    twitter: { card: "summary_large_image", title, description, images: img ? [absUrl(img)] : undefined },
   };
 }
 
@@ -82,12 +84,15 @@ export default async function ProductPage({ params }: { params: { category: stri
       "@type": "Offer",
       price: String(price),
       priceCurrency: "INR",
+      itemCondition: "https://schema.org/NewCondition",
       availability: "https://schema.org/InStock",
       url: `${SITE}/cakes/${catSlug}/${params.product}`,
       seller: { "@type": "Organization", name: "Strictly Desserts" },
     },
   };
-  if (img) productLd.image = [img];
+  if (img) productLd.image = [absUrl(img)];
+  productLd.url = `${SITE}/cakes/${catSlug}/${params.product}`;
+  productLd.sku = String(p.id).slice(0, 8);
 
   const crumbs = {
     "@context": "https://schema.org",
@@ -103,8 +108,8 @@ export default async function ProductPage({ params }: { params: { category: stri
 
   return (
     <section className="block">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(productLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(crumbs) }} />
       <div className="container">
         <nav style={{ fontSize: ".82rem", color: "var(--muted)", marginBottom: "1.2rem" }}>
           <Link href="/" style={{ color: "inherit" }}>Home</Link>
