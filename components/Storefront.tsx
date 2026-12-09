@@ -959,7 +959,7 @@ export default function Storefront({
               <h4>Stay in touch</h4>
               <p style={{ color: "#B5A299", fontSize: ".86rem", marginBottom: "1rem" }}>Follow the latest bakes &amp; launches.</p>
               <div className="footer-social">
-                <a href="https://www.instagram.com/strictlydesserts" onClick={() => analytics.instagramClick()} target="_blank" rel="noopener" aria-label="Instagram">
+                <a href="https://www.instagram.com/strictly_desserts/" onClick={() => analytics.instagramClick()} target="_blank" rel="noopener" aria-label="Instagram">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
                 </a>
                 <a href={waLink("Hi Strictly Desserts!")} target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -1670,10 +1670,10 @@ function ContactSection({ notify }: { notify: (m: string) => void }) {
           <p>+91 90030 82979</p>
           <span className="ci-tag">Tap to call</span>
         </a>
-        <a className="ci-card" href="https://www.instagram.com/strictlydesserts" target="_blank" rel="noopener">
+        <a className="ci-card" href="https://www.instagram.com/strictly_desserts/" target="_blank" rel="noopener">
           <div className="ci-icon">📸</div>
           <h4>Instagram</h4>
-          <p>@strictlydesserts</p>
+          <p>@strictly_desserts</p>
           <span className="ci-tag">Follow us</span>
         </a>
         <div className="ci-card">
