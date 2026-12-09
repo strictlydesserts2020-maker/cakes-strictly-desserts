@@ -70,7 +70,7 @@ const jsonLd = {
   }],
   hasMap: "https://maps.google.com/?q=D16,8th+Street,Second+Avenue,W+Ext+Rd,Annanagar+East,Chennai+600102",
   areaServed: { "@type": "City", name: "Chennai" },
-  sameAs: ["https://www.instagram.com/strictlydesserts"],
+  sameAs: ["https://www.instagram.com/strictly_desserts/"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

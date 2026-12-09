@@ -54,10 +54,10 @@ export default function CakesLayout({ children }: { children: React.ReactNode })
           <p>Handcrafted birthday, wedding, bento &amp; customised cakes baked fresh in Anna Nagar, Chennai.</p>
           <p style={{ marginTop: ".6rem" }}>
             <a href="tel:+919003082979" style={{ color: "inherit" }}>+91 90030 82979</a>
-            {" \u00B7 "}
+            {" · "}
             <a href={waLink("Hi Strictly Desserts! I'd like to order a cake.")} style={{ color: "inherit" }}>WhatsApp</a>
-            {" \u00B7 "}
-            <a href="https://www.instagram.com/strictlydesserts" style={{ color: "inherit" }}>Instagram</a>
+            {" · "}
+            <a href="https://www.instagram.com/strictly_desserts/" style={{ color: "inherit" }}>Instagram</a>
           </p>
           <p style={{ marginTop: ".6rem" }}>&copy; {new Date().getFullYear()} Strictly Desserts. Made with love in Chennai.</p>
         </div>
