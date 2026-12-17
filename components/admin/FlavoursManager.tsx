@@ -117,8 +117,8 @@ export default function FlavoursManager() {
 
   const priceText = (f: Flavour) => {
     if (f.menu === "mini") {
-      const a = Number(f.addon_15), b = Number(f.addon_2);
-      if (a > 0 || b > 0) return "1.5kg +₹" + a.toLocaleString("en-IN") + " · 2kg +₹" + b.toLocaleString("en-IN");
+      const s = Number(f.surcharge), a = Number(f.addon_15), b = Number(f.addon_2);
+      if (s > 0 || a > 0 || b > 0) return "1kg +₹" + s.toLocaleString("en-IN") + " · 1.5kg +₹" + a.toLocaleString("en-IN") + " · 2kg +₹" + b.toLocaleString("en-IN");
       return "—";
     }
     return Number(f.surcharge) > 0 ? "+₹" + Number(f.surcharge).toLocaleString("en-IN") : "—";
@@ -163,7 +163,7 @@ export default function FlavoursManager() {
               </select>
             </div>
             <div>
-              <label className="alabel">Flat surcharge (₹) — Bento / other</label>
+              <label className="alabel">{editing.menu === "mini" ? "Mini-tier surcharge at 1 kg (₹)" : "Flat surcharge (₹) — Bento / other"}</label>
               <input className="field" type="number" min={0} value={editing.surcharge} onChange={(e) => setEditing({ ...editing, surcharge: Number(e.target.value) })} placeholder="0" />
             </div>
             <div>
@@ -171,16 +171,16 @@ export default function FlavoursManager() {
               <input className="field" type="number" value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })} />
             </div>
             <div>
-              <label className="alabel">Mini-tier surcharge at 1.5 kg (₹)</label>
+              <label className="alabel">Mini-tier extra at 1.5 kg, added to the 1 kg price (₹)</label>
               <input className="field" type="number" min={0} value={editing.addon_15} onChange={(e) => setEditing({ ...editing, addon_15: Number(e.target.value) })} placeholder="0" />
             </div>
             <div>
-              <label className="alabel">Mini-tier surcharge at 2 kg (₹)</label>
+              <label className="alabel">Mini-tier extra at 2 kg, added to the 1 kg price (₹)</label>
               <input className="field" type="number" min={0} value={editing.addon_2} onChange={(e) => setEditing({ ...editing, addon_2: Number(e.target.value) })} placeholder="0" />
             </div>
           </div>
           <p style={{ fontSize: ".78rem", color: "var(--muted)", marginTop: ".5rem" }}>
-            Flat surcharge applies to Bento &amp; other cakes. The two Mini-tier fields add to the price only at 1.5 kg / 2 kg (1 kg has no surcharge).
+            Bento &amp; other cakes: the flat surcharge is added to the price. Mini tiers: 1 kg price = cake price + 1 kg surcharge; 1.5 kg / 2 kg price = that 1 kg price + the 1.5 kg / 2 kg extra.
           </p>
           <div style={{ display: "flex", gap: "1.4rem", flexWrap: "wrap", marginTop: "1rem" }}>
             <label className="switch"><input type="checkbox" checked={editing.is_active} onChange={(e) => setEditing({ ...editing, is_active: e.target.checked })} /> Active (visible on site)</label>
