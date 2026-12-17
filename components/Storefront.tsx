@@ -111,6 +111,7 @@ export default function Storefront({
       MINI_TIERS_FLAVOURS: mini.length ? mini : MINI_TIERS_FLAVOURS,
       MINI_TIERS_CUST_FLAVOURS: miniCust.length ? miniCust : MINI_TIERS_CUST_FLAVOURS,
       MINI_TIERS_ADDON: mini.length ? addon : MINI_TIERS_ADDON,
+      MINI_BASE: (mini.length ? Object.fromEntries(rows.filter((r) => r.menu === "mini").map((r) => [r.name, Number(r.surcharge) || 0])) : { "Chocolate Truffle": 300, "Chunky Nutella": 300, "Biscoff Chocolate": 300 }) as Record<string, number>,
       bentoAddon,
     };
   }, [flavours]);
@@ -418,16 +419,14 @@ export default function Storefront({
       return dc + tflav;
     }
     const base = qv.product.price * weightOpts(qv.product.category_name)[qv.wIdx].m;
-    if (qv.product.category_name === "Mini tiers" && qv.wIdx > 0) {
-      const addon = fl.MINI_TIERS_ADDON[qv.flav] ?? [0, 0];
-      return base + addon[qv.wIdx - 1];
-    }
     if (qv.product.category_name === "Mini tiers") {
-      const miniPremium = (qv.flav === "Chocolate Truffle" || qv.flav === "Chunky Nutella" || qv.flav === "Biscoff Chocolate") ? 300 : 0;
-      return base + miniPremium;
+      // 1 kg = product price + flavour 1 kg surcharge; 1.5 kg / 2 kg add the flavour's size surcharge on top of the 1 kg price
+      const addon = fl.MINI_TIERS_ADDON[qv.flav] ?? [0, 0];
+      const oneKg = base + (fl.MINI_BASE[qv.flav] || 0);
+      return qv.wIdx > 0 ? oneKg + (addon[qv.wIdx - 1] || 0) : oneKg;
     }
     return base + (qv.product?.category_name !== "Mini tiers" ? (fl.bentoAddon[qv.flav] || 0) : 0);
-  }, [qv]);
+  }, [qv, fl]);
 
   const qvAdd = useCallback(() => {
     if (!qv.product) return;
