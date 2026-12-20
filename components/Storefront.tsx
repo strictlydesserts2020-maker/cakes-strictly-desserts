@@ -594,14 +594,14 @@ export default function Storefront({
               <h2 className="sec-title">Shop by <em>Category</em></h2>
             </div>
             <div className="cat-strip">
-              <a href="/cakes/celebration-package" className="cat-tile" style={{ textDecoration: "none", color: "inherit", cursor: "pointer" }}>
+              <a href="/cakes/celebration-package" className="cat-tile" style={{ order: 5, textDecoration: "none", color: "inherit", cursor: "pointer" }}>
                 <div className="ph">
                   <img src="/celebration/tile.webp" alt="Celebration Cake Package" loading="lazy" decoding="async" />
                 </div>
                 <span className="label">Celebration Cake Package</span>
               </a>
               {categories.map((c) => (
-                <a key={c.id} href={`/cakes/${c.slug}`} className="cat-tile" onClick={(e) => { e.preventDefault(); goCategory(c.name); }} style={{ textDecoration: "none", color: "inherit", cursor: "pointer" }}>
+                <a key={c.id} href={`/cakes/${c.slug}`} className="cat-tile" onClick={(e) => { e.preventDefault(); goCategory(c.name); }} style={{ order: c.sort_order ?? 99, textDecoration: "none", color: "inherit", cursor: "pointer" }}>
                   <div className="ph">
                     <img src={safeImg(c.image_url)} alt={c.name} loading="lazy" decoding="async" onError={onImgError} />
                   </div>
