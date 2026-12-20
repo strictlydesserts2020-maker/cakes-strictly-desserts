@@ -26,8 +26,8 @@ export function safeImg(u: string | null | undefined): string {
       // Prefer the local copy so photos don't use Supabase bandwidth.
       const local = LOCAL_IMAGES[u.split('/storage/v1/object/public/')[1].split('?')[0]];
       if (local) return local;
-      u = u.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/');
-      if (!u.includes('?')) u += '?width=900&height=900&quality=92&format=webp&resize=cover';
+      // Note: Supabase image resizing (/render/image/) is a paid-plan feature and
+      // returns an error on the free plan, so new uploads use the plain public URL.
     }
     return u;
   }
