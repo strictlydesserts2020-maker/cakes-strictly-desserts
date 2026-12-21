@@ -84,6 +84,9 @@ export function weightOpts(categoryName?: string) {
       { l: "3 kg", m: 3 },
     ];
   }
+  if (categoryName === "Christmas Special") {
+    return [{ l: "", m: 1 }]; // sold as shown — no size choice
+  }
   if (categoryName === "Bento Cakes") {
     return [{ l: "Approx 300-350 g", m: 1 }];
   }
