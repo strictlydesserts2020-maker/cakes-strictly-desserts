@@ -148,7 +148,7 @@ export default function Storefront({
     }
     if (prodId) {
       const prod = products.find((pr) => pr.id === prodId);
-      if (prod) setQv({ open: true, product: prod, wIdx: 0, flav: (prod.category_name === "Christmas Special" && /fruit cake/i.test(prod.name)) ? "" : FLAVOURS[0], egg: prod.is_eggless, qty: 1 });
+      if (prod) setQv({ open: true, product: prod, wIdx: 0, flav: (prod.category_name === "Christmas Special" && /fruit cake/i.test(prod.name)) ? "" : (prod.category_name === "Bento Cakes" || prod.category_name === "Christmas Special") ? fl.BENTO_FLAVOURS[0] : FLAVOURS[0], egg: prod.is_eggless, qty: 1 });
     }
     const vw = sp.get("view");
     if (vw && ["home", "shop", "categories", "about", "contact", "gift-hampers", "delivery-process"].includes(vw)) {
@@ -402,7 +402,7 @@ export default function Storefront({
   // ---------- quick view ----------
   const openQuick = useCallback((p: Product) => {
     analytics.productView(p.name, p.category_name ?? "Products");
-    setQv({ open: true, product: p, wIdx: 0, flav: (p.category_name === "Christmas Special" && /fruit cake/i.test(p.name)) ? "" : p.category_name === "Trending Cakes" ? "Butterscotch" : (p.category_name === "Bento Cakes" ? fl.BENTO_FLAVOURS : fl.FLAVOURS)[0], egg: p.is_eggless, qty: 1 });
+    setQv({ open: true, product: p, wIdx: 0, flav: (p.category_name === "Christmas Special" && /fruit cake/i.test(p.name)) ? "" : p.category_name === "Trending Cakes" ? "Butterscotch" : ((p.category_name === "Bento Cakes" || p.category_name === "Christmas Special") ? fl.BENTO_FLAVOURS : fl.FLAVOURS)[0], egg: p.is_eggless, qty: 1 });
   }, []);
 
   const qvUnit = useMemo(() => {
@@ -1171,7 +1171,7 @@ export default function Storefront({
               {!(qv.product.category_name === "Christmas Special" && /fruit cake/i.test(qv.product.name)) && <>
               <label style={{ fontSize: ".7rem", fontWeight: 600, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--gold2)", marginTop: ".8rem", display: "block" }}>Flavour</label>
               <div className="opt-row">
-                {(qv.product.category_name === "Bento Cakes" ? fl.BENTO_FLAVOURS : (qv.product.category_name === "Mini tiers" || qv.product.category_name === "Trending Cakes") ? fl.MINI_TIERS_FLAVOURS : fl.FLAVOURS).map((f) => (
+                {((qv.product.category_name === "Bento Cakes" || qv.product.category_name === "Christmas Special") ? fl.BENTO_FLAVOURS : (qv.product.category_name === "Mini tiers" || qv.product.category_name === "Trending Cakes") ? fl.MINI_TIERS_FLAVOURS : fl.FLAVOURS).map((f) => (
                   <span key={f} className={"opt" + (f === qv.flav ? " sel" : "")} role="button" tabIndex={0} onClick={() => setQv((s) => ({ ...s, flav: f }))}>{f}{qv.product?.category_name !== "Mini tiers" && qv.product?.category_name !== "Trending Cakes" && (fl.bentoAddon[f] || 0) > 0 ? " +₹" + fl.bentoAddon[f] : ""}</span>
                 ))}
               </div>
